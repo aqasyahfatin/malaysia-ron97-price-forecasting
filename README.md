@@ -13,6 +13,8 @@ Evaluating whether supervised machine learning can improve monthly RON97 petrol 
 | MAE | 0.0468 | **RM0.0308** |
 | R² | -1.0913 | **0.4619** |
 
+<img width="669" height="195" alt="Screenshot 2026-11-27 at 5 32 36 PM" src="https://github.com/user-attachments/assets/9a3fd6a4-8686-4b24-b2c3-210ed746b158" />
+
 Ridge Regression (Phase 2) achieved a lower RMSE than the ARIMA baseline, reducing prediction error by approximately **46.0%**. It also achieved a positive R², indicating better predictive performance than simply predicting the test-set mean.
 
 **Evaluation setup:** 36 months for training and 9 months for testing, using a chronological 80/20 split.
