@@ -1,25 +1,21 @@
 # Malaysia RON97 Fuel Price Forecasting
-### Machine Learning vs. ARIMA Benchmark
+### WIH2001 Data Analytics Group Assignment 2 UM
 
-Evaluating whether supervised machine learning can improve monthly RON97 petrol price forecasting in Malaysia compared with traditional time-series modelling.
+Benchmarking Machine Learning models against ARIMA for RON97 fuel price forecasting in Malaysia
 
 ## Key Results
 
 **Best Model: Ridge Regression (Phase 2)**
 
-| Evaluation Metric | ARIMA(1,1,1) | Ridge Regression (Phase 2) |
-|---|---:|---:|
-| RMSE | RM0.0654 | **RM0.0353** |
-| MAE | 0.0468 | **RM0.0308** |
-| R² | -1.0913 | **0.4619** |
-
-<img width="669" height="195" alt="Screenshot 2026-11-27 at 5 32 36 PM" src="https://github.com/user-attachments/assets/9a3fd6a4-8686-4b24-b2c3-210ed746b158" />
-
-Ridge Regression (Phase 2) achieved a lower RMSE than the ARIMA baseline, reducing prediction error by approximately **46.0%**. It also achieved a positive R², indicating better predictive performance than simply predicting the test-set mean.
+| Model | RMSE (RM) | MAE (RM) | R² | vs. Baseline |
+|---|---:|---:|---:|---|
+| ARIMA(1,1,1) – Baseline | 0.0654 | 0.0468 | -1.0913 | |
+| Ridge Regression – Phase 1 | 0.0358 | 0.0261 | 0.4456 | OUTPERFORMS |
+| Ridge Regression – Phase 2 | 0.0353 | 0.0308 | 0.4619 | OUTPERFORMS |
+| SVR – Phase 1 | 0.0411 | 0.0278 | 0.2675 | OUTPERFORMS |
+| SVR – Phase 2 | 0.0847 | 0.0786 | -2.1034 | Does not beat baseline |
 
 **Evaluation setup:** 36 months for training and 9 months for testing, using a chronological 80/20 split.
-
-![Model Benchmark Comparison](benchmark_comparison_all_models.png)
 
 ## 1. Business Problem & Context
 
@@ -30,6 +26,9 @@ This project investigates whether machine learning models can provide more accur
 The objective is to evaluate different forecasting approaches, identify useful predictive features and understand how additional fuel price information affects model performance.
 
 ## 2. Data & Preparation
+
+Building upon our initial data exploration in Assignment 1, which
+established a cleaned weekly dataset from Malaysia's Official Open Data Portal (data.gov.my).
 
 The analysis uses Malaysian fuel price data covering January 2020 to January 2024.
 
@@ -50,8 +49,6 @@ An 80/20 chronological split was applied, using the first 36 months for training
 
 The research benchmark is based on Syakinah & Noreha (2025), *Forecasting The Price of Research Octane Number 97 (RON97) In Malaysia: A Box-Jenkins Approach*, which applied a univariate ARIMA(1,1,1) model.
 
-Our project evaluates whether supervised machine learning models can improve upon this classical forecasting approach.
-
 **Models evaluated:**
 - ARIMA(1,1,1) — Research baseline
 - Ridge Regression — Regularised linear regression
@@ -70,10 +67,11 @@ The experiments were conducted in two phases.
 
 Only historical RON97 prices and their lag features were used.
 
-| Model | R² |
-|---|---:|
-| Ridge Regression | 0.4456 |
-| Support Vector Regression | 0.2675 |
+| Model | RMSE (RM) | MAE (RM) | R² |
+|---|---:|---:|---|
+| ARIMA(1,1,1) | 0.0654 | 0.0468 | -1.0913 |
+| Ridge Regression | 0.0358 | 0.0261 | 0.4456 | 
+| SVR | 0.0411 | 0.0278 | 0.2675 |
 
 Ridge Regression achieved better predictive performance than SVR in the univariate experiment. The first lag feature (`ron97_lag1`) was the dominant predictor in the Ridge Regression model.
 
@@ -81,10 +79,11 @@ Ridge Regression achieved better predictive performance than SVR in the univaria
 
 RON95 and Diesel prices were introduced as additional predictors to investigate whether cross-fuel information could improve forecasting performance.
 
-| Model | R² |
-|---|---:|
-| Ridge Regression | **0.4619** |
-| Support Vector Regression | -2.1034 |
+| Model | RMSE (RM) | MAE (RM) | R² |
+|---|---:|---:|---|
+| ARIMA(1,1,1) | 0.0654 | 0.0468 | -1.0913 |
+| Ridge Regression | 0.0353 | 0.0308 | 0.4619 | 
+| SVR | 0.0847 | 0.0786 | -2.1034 |
 
 **Key observations:**
 
@@ -114,14 +113,7 @@ The results should be treated as experimental forecasting estimates rather than 
 
 ## Technologies Used
 
-- Python
-- Google Colab / Jupyter Notebook
-- Pandas
-- NumPy
-- Scikit-learn
-- Statsmodels
-- Matplotlib
-- Seaborn
+Python, Google Colab / Jupyter Notebook, `pandas`, `NumPy`, `scikit-learn`, `statsmodels`, `matplotlib`, `seaborn`.
 
 ## References
 
